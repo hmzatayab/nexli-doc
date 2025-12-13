@@ -105,7 +105,7 @@ export default function NexliDocs() {
 
   // Config Builder State
   const [config, setConfig] = useState({
-    url: 'https://api.myapp.com',
+    url: 'https://github.com/hmzatayab',
     concurrency: 5,
     retries: 3,
     offline: true,
@@ -113,7 +113,8 @@ export default function NexliDocs() {
     rlMs: 2000,
     adapter: 'fetch',
     offlineLimit: 20,
-    retryCodes: '500, 503'
+    retryCodes: '500, 503',
+    debug: false
   });
 
   // Refs for loop
@@ -227,15 +228,15 @@ export default function NexliDocs() {
               </span>
             </div>
             <div className="hidden md:flex space-x-8">
-              {['Simulator', 'Features', 'Use Cases', 'Config'].map((item) => (
+              {['Simulator', 'Use Cases', 'Config'].map((item) => (
                 <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-sm font-medium text-stone-500 hover:text-indigo-600 transition-colors">
                   {item}
                 </a>
               ))}
             </div>
             <div className="flex items-center space-x-2">
-              <Badge color="blue">v1.0.0</Badge>
-              <a href="https://github.com/hmzatayab" target="_blank" rel="noreferrer" className="p-2 text-stone-400 hover:text-stone-900 transition-colors">
+              <Badge color="blue">v1.1.0</Badge>
+              <a href="https://github.com/hmzatayab/nexli" target="_blank" rel="noreferrer" className="p-2 text-stone-400 hover:text-stone-900 transition-colors">
                 <span className="sr-only">GitHub</span>
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" /></svg>
               </a>
@@ -541,174 +542,202 @@ export default function NexliDocs() {
 
       {/* Config Builder Section */}
       <section id="config" className="py-20 bg-stone-900 text-stone-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-end">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-end">
+      {/* --- LEFT COLUMN: FORM CONTROLS --- */}
+      <div>
+        <h2 className="text-3xl font-extrabold text-white tracking-tight mb-4">Initialize in Seconds</h2>
+        <p className="text-lg text-stone-400 mb-8">
+          Customize your client behavior visually, then copy the generated code directly into your project.
+        </p>
+
+        <form className="space-y-6 bg-stone-800 p-6 rounded-xl border border-stone-700">
+          
+          {/* Base URL Input */}
+          <div>
+            <label className="block text-sm font-medium text-stone-300 mb-2">Base URL</label>
+            <input 
+              type="text" 
+              value={config.url}
+              onChange={(e) => setConfig({...config, url: e.target.value})}
+              className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+            />
+          </div>
+
+          {/* NEW: Debug Mode Toggle */}
+          <div className="flex items-center justify-between p-3 bg-stone-900 rounded-lg border border-stone-700">
             <div>
-              <h2 className="text-3xl font-extrabold text-white tracking-tight mb-4">Initialize in Seconds</h2>
-              <p className="text-lg text-stone-400 mb-8">
-                Customize your client behavior visually, then copy the generated code directly into your project.
-              </p>
-
-              <form className="space-y-6 bg-stone-800 p-6 rounded-xl border border-stone-700">
-                <div>
-                  <label className="block text-sm font-medium text-stone-300 mb-2">Base URL</label>
-                  <input 
-                    type="text" 
-                    value={config.url}
-                    onChange={(e) => setConfig({...config, url: e.target.value})}
-                    className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-stone-300 mb-2">Concurrency</label>
-                    <input 
-                      type="number" 
-                      value={config.concurrency}
-                      onChange={(e) => setConfig({...config, concurrency: parseInt(e.target.value)})}
-                      className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-stone-300 mb-2">Adapter</label>
-                    <select
-                      value={config.adapter}
-                      onChange={(e) => setConfig({...config, adapter: e.target.value})}
-                      className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2"
-                    >
-                      <option value="fetch">Fetch (Default)</option>
-                      <option value="axios">Axios</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-stone-300 mb-2">Max Retries</label>
-                    <input 
-                      type="number" 
-                      value={config.retries}
-                      onChange={(e) => setConfig({...config, retries: parseInt(e.target.value)})}
-                      className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                    />
-                  </div>
-                  <div>
-                     <label className="block text-sm font-medium text-stone-300 mb-2">Retry Codes</label>
-                     <input 
-                        type="text" 
-                        value={config.retryCodes}
-                        onChange={(e) => setConfig({...config, retryCodes: e.target.value})}
-                        className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                    />
-                  </div>
-                </div>
-
-                {/* Rate Limit Inputs */}
-                <div className="grid grid-cols-2 gap-6 pt-4 border-t border-stone-700">
-                  <div>
-                     <label className="block text-sm font-medium text-stone-300 mb-2">Max Requests</label>
-                     <div className="relative">
-                        <input 
-                            type="number" 
-                            value={config.rlMax}
-                            onChange={(e) => setConfig({...config, rlMax: parseInt(e.target.value)})}
-                            className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                        />
-                        <span className="absolute right-3 top-2 text-xs text-stone-500">reqs</span>
-                     </div>
-                  </div>
-                  <div>
-                     <label className="block text-sm font-medium text-stone-300 mb-2">Time Window</label>
-                     <div className="relative">
-                        <input 
-                            type="number" 
-                            value={config.rlMs}
-                            onChange={(e) => setConfig({...config, rlMs: parseInt(e.target.value)})}
-                            className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
-                        />
-                        <span className="absolute right-3 top-2 text-xs text-stone-500">ms</span>
-                     </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-stone-900 rounded-lg border border-stone-700">
-                  <div className="flex-1">
-                    <label className="block text-sm font-medium text-white">Offline Sync</label>
-                    <p className="text-xs text-stone-500">Requires Browser LocalStorage</p>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                     {config.offline && (
-                         <div className="flex items-center">
-                            <span className="text-xs text-stone-400 mr-2">Limit:</span>
-                            <input 
-                              type="number" 
-                              value={config.offlineLimit}
-                              onChange={(e) => setConfig({...config, offlineLimit: parseInt(e.target.value)})}
-                              className="w-16 bg-stone-800 border border-stone-600 rounded text-xs text-white px-2 py-1 focus:ring-indigo-500 focus:border-indigo-500"
-                            />
-                         </div>
-                     )}
-                    <button 
-                        type="button"
-                        onClick={() => setConfig({...config, offline: !config.offline})}
-                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${config.offline ? 'bg-indigo-600' : 'bg-stone-600'}`}
-                    >
-                        <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${config.offline ? 'translate-x-5' : 'translate-x-0'}`} />
-                    </button>
-                  </div>
-                </div>
-              </form>
+              <label className="block text-sm font-medium text-white">Debug Mode</label>
+              <p className="text-xs text-stone-500">Enable detailed logs in console</p>
             </div>
+            <button 
+                type="button"
+                onClick={() => setConfig({...config, debug: !config.debug})}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${config.debug ? 'bg-indigo-600' : 'bg-stone-600'}`}
+            >
+                <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${config.debug ? 'translate-x-5' : 'translate-x-0'}`} />
+            </button>
+          </div>
 
-            <div className="mt-12 lg:mt-0">
-              <div className="relative rounded-xl bg-black p-8 shadow-2xl border border-stone-800 font-mono text-sm leading-relaxed overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-10 bg-stone-800 flex items-center px-4 space-x-2 border-b border-stone-700">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <span className="ml-4 text-xs text-stone-500">apiClient.ts</span>
-                </div>
-                <div className="pt-8 text-green-400">
-                  <span className="text-purple-400">import</span> {`{ ApiClient }`} <span className="text-purple-400">from</span> <span className="text-yellow-300">'nexli'</span>;
-                  {config.adapter === 'axios' && <><br /><span className="text-purple-400">import</span> axios <span className="text-purple-400">from</span> <span className="text-yellow-300">'axios'</span>;</>}
-                  <br /><br />
-                  <span className="text-purple-400">const</span> api = <span className="text-blue-400">new</span> <span className="text-yellow-300">ApiClient</span>({`{`}
-                  <br />&nbsp;&nbsp;baseUrl: <span className="text-yellow-300">'{config.url}'</span>,
-                  
-                  {config.adapter === 'axios' && (
-                    <>
-                    <br />&nbsp;&nbsp;adapter: <span className="text-yellow-300">"axios"</span>,
-                    <br />&nbsp;&nbsp;adapters: {`{`}
-                    <br />&nbsp;&nbsp;&nbsp;&nbsp;axios: axios,
-                    <br />&nbsp;&nbsp;{`}`},
-                    </>
-                  )}
-
-                  <br />&nbsp;&nbsp;queue: {`{`} concurrency: <span className="text-blue-400">{config.concurrency}</span> {`}`},
-                  
-                  <br />&nbsp;&nbsp;rateLimit: {`{`}
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;maxRequests: <span className="text-blue-400">{config.rlMax}</span>,
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;perMilliseconds: <span className="text-blue-400">{config.rlMs}</span>
-                  <br />&nbsp;&nbsp;{`}`},
-                  
-                  <br />&nbsp;&nbsp;retry: {`{`} 
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;maxAttempts: <span className="text-blue-400">{config.retries}</span>,
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;statusCodes: <span className="text-blue-400">[{config.retryCodes}]</span>
-                  <br />&nbsp;&nbsp;{`}`},
-                  
-                  <br />&nbsp;&nbsp;offline: {`{`}
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;enabled: <span className="text-blue-400">{config.offline.toString()}</span>,
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;storageKey: <span className="text-yellow-300">'nexli_queue'</span>,
-                  <br />&nbsp;&nbsp;&nbsp;&nbsp;limit: <span className="text-blue-400">{config.offlineLimit}</span>
-                  <br />&nbsp;&nbsp;{`}`}
-                  <br />{`}`});
-                </div>
-              </div>
+          {/* Concurrency & Adapter */}
+          <div className="grid grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-stone-300 mb-2">Concurrency</label>
+              <input 
+                type="number" 
+                value={config.concurrency}
+                onChange={(e) => setConfig({...config, concurrency: parseInt(e.target.value)})}
+                className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-stone-300 mb-2">Adapter</label>
+              <select
+                value={config.adapter}
+                onChange={(e) => setConfig({...config, adapter: e.target.value})}
+                className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2"
+              >
+                <option value="fetch">Fetch (Default)</option>
+                <option value="axios">Axios</option>
+              </select>
             </div>
           </div>
+
+          {/* Retries */}
+          <div className="grid grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-stone-300 mb-2">Max Retries</label>
+              <input 
+                type="number" 
+                value={config.retries}
+                onChange={(e) => setConfig({...config, retries: parseInt(e.target.value)})}
+                className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+              />
+            </div>
+            <div>
+                <label className="block text-sm font-medium text-stone-300 mb-2">Retry Codes</label>
+                <input 
+                  type="text" 
+                  value={config.retryCodes}
+                  onChange={(e) => setConfig({...config, retryCodes: e.target.value})}
+                  className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+              />
+            </div>
+          </div>
+
+          {/* Rate Limit Inputs */}
+          <div className="grid grid-cols-2 gap-6 pt-4 border-t border-stone-700">
+            <div>
+                <label className="block text-sm font-medium text-stone-300 mb-2">Max Requests</label>
+                <div className="relative">
+                  <input 
+                      type="number" 
+                      value={config.rlMax}
+                      onChange={(e) => setConfig({...config, rlMax: parseInt(e.target.value)})}
+                      className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+                  />
+                  <span className="absolute right-3 top-2 text-xs text-stone-500">reqs</span>
+                </div>
+            </div>
+            <div>
+                <label className="block text-sm font-medium text-stone-300 mb-2">Time Window</label>
+                <div className="relative">
+                  <input 
+                      type="number" 
+                      value={config.rlMs}
+                      onChange={(e) => setConfig({...config, rlMs: parseInt(e.target.value)})}
+                      className="block w-full bg-stone-900 border-stone-600 rounded-md shadow-sm text-white focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2" 
+                  />
+                  <span className="absolute right-3 top-2 text-xs text-stone-500">ms</span>
+                </div>
+            </div>
+          </div>
+
+          {/* Offline Sync Toggle */}
+          <div className="flex items-center justify-between p-4 bg-stone-900 rounded-lg border border-stone-700">
+            <div className="flex-1">
+              <label className="block text-sm font-medium text-white">Offline Sync</label>
+              <p className="text-xs text-stone-500">Requires Browser LocalStorage</p>
+            </div>
+            <div className="flex items-center space-x-4">
+                {config.offline && (
+                    <div className="flex items-center">
+                      <span className="text-xs text-stone-400 mr-2">Limit:</span>
+                      <input 
+                        type="number" 
+                        value={config.offlineLimit}
+                        onChange={(e) => setConfig({...config, offlineLimit: parseInt(e.target.value)})}
+                        className="w-16 bg-stone-800 border border-stone-600 rounded text-xs text-white px-2 py-1 focus:ring-indigo-500 focus:border-indigo-500"
+                      />
+                    </div>
+                )}
+              <button 
+                  type="button"
+                  onClick={() => setConfig({...config, offline: !config.offline})}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${config.offline ? 'bg-indigo-600' : 'bg-stone-600'}`}
+              >
+                  <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${config.offline ? 'translate-x-5' : 'translate-x-0'}`} />
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      {/* --- RIGHT COLUMN: CODE PREVIEW --- */}
+      <div className="mt-12 lg:mt-0">
+        <div className="relative rounded-xl bg-black p-8 shadow-2xl border border-stone-800 font-mono text-sm leading-relaxed overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-10 bg-stone-800 flex items-center px-4 space-x-2 border-b border-stone-700">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <span className="ml-4 text-xs text-stone-500">apiClient.ts</span>
+          </div>
+          <div className="pt-8 text-green-400">
+            <span className="text-purple-400">import</span> {`{ ApiClient }`} <span className="text-purple-400">from</span> <span className="text-yellow-300">'nexli'</span>;
+            {config.adapter === 'axios' && <><br /><span className="text-purple-400">import</span> axios <span className="text-purple-400">from</span> <span className="text-yellow-300">'axios'</span>;</>}
+            <br /><br />
+            <span className="text-purple-400">const</span> api = <span className="text-blue-400">new</span> <span className="text-yellow-300">ApiClient</span>({`{`}
+            
+            {/* Base URL */}
+            <br />&nbsp;&nbsp;baseUrl: <span className="text-yellow-300">'{config.url}'</span>,
+            
+            {/* NEW: Debug Line Added Here */}
+            <br />&nbsp;&nbsp;debug: <span className="text-blue-400">{config.debug.toString()}</span>,
+
+            {config.adapter === 'axios' && (
+              <>
+              <br />&nbsp;&nbsp;adapter: <span className="text-yellow-300">"axios"</span>,
+              <br />&nbsp;&nbsp;adapters: {`{`}
+              <br />&nbsp;&nbsp;&nbsp;&nbsp;axios: axios,
+              <br />&nbsp;&nbsp;{`}`},
+              </>
+            )}
+
+            <br />&nbsp;&nbsp;queue: {`{`} concurrency: <span className="text-blue-400">{config.concurrency}</span> {`}`},
+            
+            <br />&nbsp;&nbsp;rateLimit: {`{`}
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;maxRequests: <span className="text-blue-400">{config.rlMax}</span>,
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;perMilliseconds: <span className="text-blue-400">{config.rlMs}</span>
+            <br />&nbsp;&nbsp;{`}`},
+            
+            <br />&nbsp;&nbsp;retry: {`{`} 
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;maxAttempts: <span className="text-blue-400">{config.retries}</span>,
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;statusCodes: <span className="text-blue-400">[{config.retryCodes}]</span>
+            <br />&nbsp;&nbsp;{`}`},
+            
+            <br />&nbsp;&nbsp;offline: {`{`}
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;enabled: <span className="text-blue-400">{config.offline.toString()}</span>,
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;storageKey: <span className="text-yellow-300">'nexli_queue'</span>,
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;limit: <span className="text-blue-400">{config.offlineLimit}</span>
+            <br />&nbsp;&nbsp;{`}`}
+            <br />{`}`});
+            <br /><span className="text-purple-400">export default</span> <span className="text-yellow-300">api</span>;
+          </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* Footer */}
       <footer className="bg-white border-t border-stone-200 py-12">
